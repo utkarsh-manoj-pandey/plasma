@@ -1,0 +1,41 @@
+name: Plasma RTOS Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  c99-and-iss-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out companion Manuscript ISA repo if accessible
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/manuscript
+          path: manuscript
+      - name: Check out companion Nucleus SoC repo if accessible
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/nucleus
+          path: nucleus
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run C99 target syntax verification
+        run: make c_check
+      - name: Run C99 host kernel + MPU + sync + driver ASan/UBSan suite
+        run: make c_test
+      - name: Run Plasma RTOS pytest suite (linked or standalone)
+        run: |
+          if [ -f "manuscript/spec/ms32_isa.json" ] && [ -f "nucleus/sw/bootrom/boot_rom_stage0.s" ]; then
+            MANUSCRIPT_DIR="$PWD/manuscript" NUCLEUS_DIR="$PWD/nucleus" pytest -v
+          else
+            PLASMA_STANDALONE=1 pytest -v
+          fi

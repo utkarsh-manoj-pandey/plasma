@@ -1,0 +1,76 @@
+# Build & output directories
+build/
+dist/
+wheels/
+out/
+generated/
+
+# Compiled C / ASM / binary / FPGA images
+*.o
+*.a
+*.so
+*.dylib
+*.elf
+*.bin
+*.hex
+*.mem
+*.coe
+*.mif
+*.mi
+*.ms32x
+*.map
+*.lst
+*.d
+
+# Simulation & FPGA EDA transient outputs
+obj_dir/
+impl/
+*.fs
+*.bit
+*.asc
+*.vvp
+*.vcd
+*.fst
+*.ghw
+*.jsonl
+*.gprj.user
+*.rpt.html
+*.timing.rpt
+*.power.rpt
+*.pin.rpt
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+*.sublime-*
+
+# Local secrets & environment configuration
+.env
+.env.*
+*.pem
+*.key

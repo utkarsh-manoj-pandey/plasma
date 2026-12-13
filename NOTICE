@@ -1,0 +1,15 @@
+Plasma Real-Time Operating System (Plasma RTOS)
+Copyright 2026 Utkarsh & Plasma RTOS Contributors
+
+This product includes the deterministic preemptive real-time operating system
+kernel, Hardware MPU sandbox isolation engine, O(1) CLZ scheduler, synchronization
+primitives, and SoC device drivers engineered natively for the Manuscript-32 (MS32)
+ISA and the Nucleus 32-bit single-chip CPU SoC.
+
+Generated architecture contract headers in arch/ms32/include/ are derived from:
+- Manuscript-32 ISA & Toolchain (/home/utkarsh/manuscript) — Apache-2.0
+- Nucleus 32-bit CPU SoC (/home/utkarsh/nucleus) — Apache-2.0 WITH SHL-2.1
+
+Sister ecosystem repositories:
+- Manuscript-32 ISA & Toolchain (/home/utkarsh/manuscript): Apache-2.0
+- Nucleus 32-bit CPU SoC (/home/utkarsh/nucleus): Solderpad Hardware License v2.1 (SHL-2.1)
